@@ -25,3 +25,5 @@ def get_reply(settings, messages):
         max_tokens=settings["model"]["max_reply_tokens"],
     )
     return response.choices[0].message.content or "(The model sent back an empty reply.)"
+
+

@@ -40,15 +40,24 @@ You start the app and press Enter without typing anything. What appears on the s
 
 You send eight messages in one chat. On the eighth, how many messages in total does the app send to the model? Write a number.
 
-- My prediction:
+- My prediction: that it will show us the number of messages and token number
 - How to check: Run the app and send eight short messages (one word each is fine). After the eighth reply, read the line in square brackets: `[turn 8: sent ... messages, ...]`.
-- What happened:
+- What happened: it counts both assistant and user messages 
 - The line that explains it (file and line number):
+model.py system_message + history and main.py history.append
 
 ## 3. What is saved, and when
 
-What file does the app create? What is inside it? At what moment is it written? Is anything written when you quit?
+What file does the app create? 
+# a json file for the whole session
+What is inside it? 
+# settings, session_id, history
 
+At what moment is it written? 
+# when the session starts in seconds
+
+Is anything written when you quit?
+# no, because you quit
 - My prediction:
 - How to check: Run the app and type `quit` straight away. Look in the `app_b` folder: is there anything new? Run it again, send one message, and look again. Open the new file. Type `quit` and see whether the file changed.
 - What happened:
@@ -56,7 +65,12 @@ What file does the app create? What is inside it? At what moment is it written? 
 
 ## 4. Where the personality comes from
 
-Sage sounds encouraging. Which file and line would you change to make Sage sarcastic? Which lines of code turn that setting into the instructions the model receives?
+Sage sounds encouraging.
+Which file and line would you change to make Sage sarcastic? 
+# change tone
+
+Which lines of code turn that setting into the instructions the model receives?
+# def build system prompt in model.py
 
 - My prediction:
 - How to check: Make your change, save the file, run the app, and send a message. Then put the file back the way it was (Ctrl+Z, or Cmd+Z on a Mac) and save.
@@ -66,7 +80,7 @@ Sage sounds encouraging. Which file and line would you change to make Sage sarca
 ## 5. A missing setting
 
 In `settings.json`, line 16, change `"temperature"` to `"temperatur"`. The setting the code looks for is now missing. You run the app and send a message. What happens?
-
+# the code will run until there's a mistake. 
 - My prediction:
 - How to check: Make the change, save, run the app, and send a message. Then undo the change and save.
 - What happened:

@@ -9,7 +9,8 @@ from datetime import datetime
 from model import ask_model, create_client
 from storage import load_settings, save_session
 
-
+#a function that loads settings, creates clients, and assigns variable names to actions like 
+# name, quit_words, and session_id empty history list and a counter variable for turn
 def main():
     settings = load_settings()
     client = create_client()
